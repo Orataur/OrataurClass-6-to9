@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orataur French A1 – Devoir Semaines 4 & 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#5B21B6;--purple-l:#7C3AED;--purple-pale:#EDE9FE;--purple-deep:#4C1D95;
+  --gold:#F59E0B;--gold-l:#FCD34D;--gold-pale:#FEF3C7;
+  --navy:#1E1B4B;
+  --ok:#059669;--ok-bg:#ECFDF5;
+  --err:#DC2626;--err-bg:#FEF2F2;
+  --bg:#F5F4FF;--card:#FFFFFF;
+  --txt:#1E1B4B;--txt2:#6B7280;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+
+/* ── HEADER ─────────────────────────────── */
+.hdr{background:linear-gradient(140deg,var(--navy) 0%,var(--purple) 70%,var(--purple-l) 100%);
+  position:sticky;top:0;z-index:200;box-shadow:0 4px 24px rgba(91,33,182,.35)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:42px;height:42px;background:var(--gold);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:19px;color:var(--navy);flex-shrink:0}
+.brand-name{font-family:'Playfair Display',serif;font-weight:900;font-size:19px;color:#fff;letter-spacing:.5px;display:block}
+.brand-sub{font-size:11px;color:var(--gold-l);font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.score-box{background:rgba(255,255,255,.1);border:1.5px solid rgba(245,158,11,.4);
+  border-radius:12px;padding:8px 18px;text-align:center;min-width:130px}
+.score-lbl{font-size:10px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1.5px}
+.score-val{font-size:22px;font-weight:700;color:var(--gold);line-height:1.1}
+.g-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:5px}
+.g-bar{height:4px;background:var(--gold);border-radius:2px;width:0;transition:width .6s ease}
+.tabs{display:flex;gap:2px;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:transparent;border:none;border-bottom:3px solid transparent;
+  color:rgba(255,255,255,.6);padding:10px 14px;cursor:pointer;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:6px;transition:all .2s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab .chk{display:none;color:var(--gold)}
+.tab.done .chk{display:inline}
+.tts-notice{display:none;background:var(--gold-pale);border:1px solid var(--gold);
+  color:var(--navy);padding:8px 18px;font-size:12px;text-align:center}
+
+/* ── MAIN ────────────────────────────────── */
+.main{max-width:860px;margin:0 auto;padding:28px 18px 12px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARD ────────────────────────────────── */
+.card{background:var(--card);border-radius:20px;padding:32px;
+  box-shadow:0 4px 24px rgba(91,33,182,.08);margin-bottom:22px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--purple),var(--gold))}
+.act-hdr{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.act-icon{font-size:28px}
+.act-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy)}
+.act-desc{font-family:'Source Serif 4',serif;font-size:15px;color:var(--txt2);
+  line-height:1.65;margin-bottom:20px}
+.gold-bar{width:44px;height:3px;background:var(--gold);border-radius:2px;margin:10px 0 18px}
+.tts-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;
+  border-radius:20px;border:none;background:var(--gold-pale);color:var(--navy);
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;
+  transition:all .2s;vertical-align:middle;margin-left:8px}
+.tts-btn:hover{background:var(--gold);color:#fff}
+.tts-btn.playing{animation:pulse 1.1s infinite}
+.tts-btn.off{opacity:.35;cursor:not-allowed}
+@keyframes pulse{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}
+
+/* ── VF ──────────────────────────────────── */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px}
+.char-card{background:var(--purple-pale);border-radius:14px;padding:14px;border-left:4px solid var(--purple)}
+.char-flag{font-size:26px;margin-bottom:6px}
+.char-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--navy)}
+.char-info{font-size:12px;color:var(--txt2);line-height:1.6;margin-top:3px}
+.char-routine{font-size:12px;color:var(--purple);line-height:1.6;margin-top:5px;font-style:italic}
+.vf-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  padding:13px 16px;border-radius:12px;background:var(--bg);margin-bottom:8px;gap:10px}
+.vf-num{font-size:13px;font-weight:700;color:var(--purple);width:20px;flex-shrink:0}
+.vf-txt{font-family:'Source Serif 4',serif;font-size:15px;flex:1;line-height:1.4}
+.vf-btns{display:flex;gap:8px;flex-shrink:0}
+.vf-btn{padding:6px 16px;border-radius:20px;border:2px solid;cursor:pointer;
+  font-weight:700;font-size:13px;transition:all .2s;background:#fff}
+.vf-v{border-color:var(--ok);color:var(--ok)}
+.vf-f{border-color:var(--err);color:var(--err)}
+.vf-btn.sel.vf-v{background:var(--ok);color:#fff}
+.vf-btn.sel.vf-f{background:var(--err);color:#fff}
+.vf-fb{font-size:12px;margin-top:4px;padding:3px 10px;border-radius:6px;display:none;width:100%}
+.vf-fb.ok{display:block;background:var(--ok-bg);color:var(--ok)}
+.vf-fb.err{display:block;background:var(--err-bg);color:var(--err)}
+
+/* ── GAP FILL ────────────────────────────── */
+.gap-text{font-family:'Source Serif 4',serif;font-size:16px;line-height:2.8;color:var(--txt)}
+.gap-sel,.gap-inp{border:none;border-bottom:2.5px solid var(--purple);background:transparent;
+  font-family:'Source Serif 4',serif;font-size:16px;color:var(--purple-l);
+  padding:0 6px;outline:none;cursor:pointer;transition:border-color .2s;font-weight:600}
+.gap-inp{width:120px}
+.gap-sel:focus,.gap-inp:focus{border-bottom-color:var(--gold)}
+.gap-sel.ok,.gap-inp.ok{border-bottom-color:var(--ok);color:var(--ok)}
+.gap-sel.err,.gap-inp.err{border-bottom-color:var(--err);color:var(--err)}
+.gap-correct{font-size:12px;color:var(--err);font-weight:600;display:none}
+.gap-correct.show{display:inline}
+
+/* ── MATCHING ────────────────────────────── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.match-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--purple);margin-bottom:12px}
+.match-item{padding:11px 15px;border-radius:10px;border:2px solid var(--purple-pale);
+  background:#fff;cursor:pointer;font-family:'Source Serif 4',serif;font-size:14px;
+  margin-bottom:8px;transition:all .22s;line-height:1.4;user-select:none}
+.match-item:hover{border-color:var(--purple)}
+.match-item.sel{border-color:var(--purple);background:var(--purple-pale);font-weight:600}
+.match-item.matched{border-color:var(--ok);background:var(--ok-bg);cursor:default;font-weight:600}
+.match-item.bad{border-color:var(--err);background:var(--err-bg)}
+.match-number{display:inline-block;width:20px;font-weight:700;color:var(--purple);font-size:12px}
+.match-letter{display:inline-block;width:20px;font-weight:700;color:var(--purple);font-size:12px}
+
+/* ── DETECTIVE ───────────────────────────── */
+.det-item{background:var(--bg);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.det-num{font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px}
+.det-sentence{font-family:'Source Serif 4',serif;font-size:16px;margin-bottom:10px;line-height:1.5}
+.det-error{color:var(--err);text-decoration:underline wavy var(--err)}
+.det-inp{width:100%;padding:10px 14px;border-radius:8px;border:2px solid var(--purple-pale);
+  font-family:'Source Serif 4',serif;font-size:15px;outline:none;transition:border-color .2s;
+  color:var(--txt);background:#fff}
+.det-inp:focus{border-color:var(--purple)}
+.det-inp.ok{border-color:var(--ok);background:var(--ok-bg)}
+.det-inp.err{border-color:var(--err);background:var(--err-bg)}
+.det-fb{font-size:12px;margin-top:6px;display:none}
+.det-fb.ok{display:block;color:var(--ok)}
+.det-fb.err{display:block;color:var(--err)}
+
+/* ── SCENARIO ────────────────────────────── */
+.id-card{background:linear-gradient(140deg,var(--navy),var(--purple));color:#fff;
+  border-radius:16px;padding:22px;margin-bottom:24px;display:flex;gap:18px;align-items:flex-start}
+.id-avatar{width:64px;height:64px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.id-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700}
+.id-info{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.9}
+.dialogue{margin-bottom:20px}
+.bubble-row{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start}
+.bubble-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:18px;flex-shrink:0;background:var(--purple-pale)}
+.bubble-body{flex:1}
+.bubble-who{font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:4px}
+.bubble-txt{background:var(--purple-pale);border-radius:0 12px 12px 12px;
+  padding:11px 15px;font-family:'Source Serif 4',serif;font-size:15px;line-height:1.5}
+.student-row .bubble-txt{background:var(--gold-pale)}
+.sc-opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.sc-opt{padding:10px 15px;border-radius:9px;border:2px solid var(--purple-pale);
+  background:#fff;cursor:pointer;font-family:'Source Serif 4',serif;font-size:14px;
+  text-align:left;transition:all .2s;line-height:1.4}
+.sc-opt:hover:not(:disabled){border-color:var(--purple);background:var(--purple-pale)}
+.sc-opt.sel{border-color:var(--purple);background:var(--purple-pale)}
+.sc-opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.sc-opt.wrong{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.sc-opt:disabled{cursor:default}
+
+/* ── FREE WRITING ─────────────────────────── */
+.fw-id{background:linear-gradient(135deg,var(--navy),var(--purple-l));color:#fff;
+  border-radius:14px;padding:20px;margin-bottom:22px}
+.fw-id-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:10px}
+.fw-id-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:13px;color:rgba(255,255,255,.85)}
+.fw-id-row{display:flex;gap:6px;align-items:flex-start}
+.fw-id-label{font-weight:700;color:var(--gold-l);white-space:nowrap}
+.write-label{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+  color:var(--navy);margin:18px 0 10px}
+.write-area{width:100%;min-height:130px;padding:13px;border-radius:12px;
+  border:2px solid var(--purple-pale);font-family:'Source Serif 4',serif;font-size:15px;
+  line-height:1.7;resize:vertical;outline:none;transition:border-color .2s;color:var(--txt)}
+.write-area:focus{border-color:var(--purple)}
+.rubric-title{font-size:14px;font-weight:700;color:var(--navy);margin:16px 0 10px}
+.rubric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}
+.rb-tile{padding:11px 12px;border-radius:11px;border:2px solid var(--purple-pale);
+  cursor:pointer;transition:all .2s;font-size:12.5px;text-align:center;background:#fff;
+  user-select:none;line-height:1.4}
+.rb-tile:hover{border-color:var(--purple)}
+.rb-tile.checked{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.rb-icon{font-size:18px;margin-bottom:4px}
+.fw-score-bar{height:8px;background:var(--purple-pale);border-radius:4px;margin:14px 0 6px;overflow:hidden}
+.fw-score-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));
+  border-radius:4px;width:0;transition:width .4s ease}
+.fw-score-txt{font-size:13px;color:var(--txt2);font-weight:600}
+
+/* ── BUTTONS ─────────────────────────────── */
+.btn-grp{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.btn-check{padding:12px 28px;background:var(--purple);color:#fff;border:none;border-radius:10px;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;
+  transition:all .22s;display:flex;align-items:center;gap:8px}
+.btn-check:hover{background:var(--purple-l);transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(91,33,182,.3)}
+.btn-reset{padding:12px 22px;background:transparent;color:var(--txt2);
+  border:2px solid var(--purple-pale);border-radius:10px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:all .2s}
+.btn-reset:hover{border-color:var(--purple);color:var(--purple)}
+.act-score{margin-top:16px;padding:13px 20px;border-radius:10px;background:var(--purple-pale);
+  font-weight:600;font-size:15px;color:var(--navy);display:none;animation:fadeUp .3s}
+.act-score.show{display:block}
+.act-score .enc{color:var(--ok);font-size:13px;margin-top:3px;font-weight:400}
+
+/* ── NAV ─────────────────────────────────── */
+.nav-row{display:flex;justify-content:space-between;margin-top:30px;margin-bottom:40px}
+.btn-nav{padding:11px 26px;border-radius:10px;border:2px solid var(--purple);
+  color:var(--purple);background:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:600;transition:all .2s}
+.btn-nav:hover:not(:disabled){background:var(--purple);color:#fff}
+.btn-nav:disabled{opacity:.3;cursor:not-allowed}
+
+/* ── FOOTER ──────────────────────────────── */
+footer{background:var(--navy);color:rgba(255,255,255,.6);text-align:center;
+  padding:22px;font-size:13px;line-height:1.8}
+footer strong{color:var(--gold)}
+
+@media(max-width:600px){
+  .hdr-top{padding:10px 14px}
+  .tabs{padding:0 10px}
+  .main{padding:18px 12px 10px}
+  .card{padding:22px 16px}
+  .match-grid{grid-template-columns:1fr}
+  .id-card{flex-direction:column;text-align:center}
+  .id-avatar{margin:0 auto}
+  .char-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <span class="brand-name">ORATAUR</span>
+        <span class="brand-sub">French A1 · Semaines 4 &amp; 5</span>
+      </div>
+    </div>
+    <div class="score-box">
+      <div class="score-lbl">Score global</div>
+      <div class="score-val" id="gScore">— / —</div>
+      <div class="g-bar-wrap"><div class="g-bar" id="gBar"></div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="tb1" onclick="switchTab(1,this)">
+      <span>1 · 🌍 Vrai / Faux</span><span class="chk">✓</span>
+    </button>
+    <button class="tab" id="tb2" onclick="switchTab(2,this)">
+      <span>2 · 🗺️ Texte à trous</span><span class="chk">✓</span>
+    </button>
+    <button class="tab" id="tb3" onclick="switchTab(3,this)">
+      <span>3 · 🔀 Appariement</span><span class="chk">✓</span>
+    </button>
+    <button class="tab" id="tb4" onclick="switchTab(4,this)">
+      <span>4 · 🔍 Détective !</span><span class="chk">✓</span>
+    </button>
+    <button class="tab" id="tb5" onclick="switchTab(5,this)">
+      <span>5 · ✈️ Scénario</span><span class="chk">✓</span>
+    </button>
+    <button class="tab" id="tb6" onclick="switchTab(6,this)">
+      <span>6 · ✍️ Production</span><span class="chk">✓</span>
+    </button>
+  </div>
+  <div class="tts-notice" id="ttsNotice">⚠️ La synthèse vocale n'est pas disponible dans votre navigateur. Les boutons 🔊 sont désactivés.</div>
+</header>
+
+<main class="main">
+
+<!-- ═══ PANEL 1 : VRAI OU FAUX ═══════════════════════════ -->
+<div id="p1" class="panel active">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">🌍</span>
+      <span class="act-title">Vrai ou Faux ?</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Lisez les profils de ces quatre personnages internationaux, puis dites si chaque affirmation est <strong>Vrai</strong> ou <strong>Faux</strong>.
+      <button class="tts-btn" onclick="speak('Lisez les profils de ces quatre personnages internationaux, puis dites si chaque affirmation est vrai ou faux.',this)">🔊 Écouter</button>
+    </p>
+
+    <!-- Character cards -->
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-flag">🇧🇷</div>
+        <div class="char-name">Camila</div>
+        <div class="char-info">Brésil · 25 ans · Danseuse</div>
+        <div class="char-routine">
+          ▸ Se lève à 8 heures.<br>
+          ▸ Se douche <em>toujours</em> le soir.<br>
+          ▸ <em>Parfois</em> se maquille avant de sortir.<br>
+          ▸ Se couche vers minuit.
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-flag">🇲🇦</div>
+        <div class="char-name">Youssef</div>
+        <div class="char-info">Maroc · 34 ans · Cuisinier</div>
+        <div class="char-routine">
+          ▸ Se réveille à 5 h du matin.<br>
+          ▸ Se rase <em>toujours</em> avant le travail.<br>
+          ▸ Ne se couche <em>jamais</em> avant 23 h.
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-flag">🇰🇷</div>
+        <div class="char-name">Ji-yeon</div>
+        <div class="char-info">Corée du Sud · 28 ans · Médecin</div>
+        <div class="char-routine">
+          ▸ Se lève à 6 h.<br>
+          ▸ Se maquille <em>toujours</em> avant de partir.<br>
+          ▸ <em>Souvent</em> se douche le matin et le soir.
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-flag">🇸🇳</div>
+        <div class="char-name">Amara</div>
+        <div class="char-info">Sénégal · 31 ans · Professeur</div>
+        <div class="char-routine">
+          ▸ Se réveille à 7 h.<br>
+          ▸ <em>Rarement</em> se lève avant 7 h 30.<br>
+          ▸ Se couche à 21 h.
+        </div>
+      </div>
+    </div>
+
+    <!-- VF questions -->
+    <div id="vfQ">
+      <div class="vf-item" id="vf0">
+        <span class="vf-num">1.</span>
+        <span class="vf-txt">Camila se lève à 6 heures du matin.
+          <button class="tts-btn" onclick="speak('Camila se lève à six heures du matin.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(0,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(0,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb0"></div>
+      </div>
+
+      <div class="vf-item" id="vf1">
+        <span class="vf-num">2.</span>
+        <span class="vf-txt">Youssef se réveille très tôt le matin.
+          <button class="tts-btn" onclick="speak('Youssef se réveille très tôt le matin.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(1,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(1,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb1"></div>
+      </div>
+
+      <div class="vf-item" id="vf2">
+        <span class="vf-num">3.</span>
+        <span class="vf-txt">Ji-yeon ne se maquille jamais avant de partir.
+          <button class="tts-btn" onclick="speak('Ji-yeon ne se maquille jamais avant de partir.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(2,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(2,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb2"></div>
+      </div>
+
+      <div class="vf-item" id="vf3">
+        <span class="vf-num">4.</span>
+        <span class="vf-txt">Amara se couche à 21 heures.
+          <button class="tts-btn" onclick="speak('Amara se couche à vingt et une heures.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(3,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(3,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb3"></div>
+      </div>
+
+      <div class="vf-item" id="vf4">
+        <span class="vf-num">5.</span>
+        <span class="vf-txt">Camila se douche toujours le soir.
+          <button class="tts-btn" onclick="speak('Camila se douche toujours le soir.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(4,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(4,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb4"></div>
+      </div>
+
+      <div class="vf-item" id="vf5">
+        <span class="vf-num">6.</span>
+        <span class="vf-txt">Youssef se couche souvent avant 23 heures.
+          <button class="tts-btn" onclick="speak('Youssef se couche souvent avant vingt-trois heures.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(5,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(5,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb5"></div>
+      </div>
+
+      <div class="vf-item" id="vf6">
+        <span class="vf-num">7.</span>
+        <span class="vf-txt">Ji-yeon se lève à 6 heures du matin.
+          <button class="tts-btn" onclick="speak('Ji-yeon se lève à six heures du matin.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(6,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(6,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb6"></div>
+      </div>
+
+      <div class="vf-item" id="vf7">
+        <span class="vf-num">8.</span>
+        <span class="vf-txt">Amara se réveille rarement avant 7 h 30.
+          <button class="tts-btn" onclick="speak('Amara se réveille rarement avant sept heures trente.',this)">🔊</button>
+        </span>
+        <div class="vf-btns">
+          <button class="vf-btn vf-v" onclick="vfPick(7,'vrai',this)">Vrai</button>
+          <button class="vf-btn vf-f" onclick="vfPick(7,'faux',this)">Faux</button>
+        </div>
+        <div class="vf-fb" id="vfFb7"></div>
+      </div>
+    </div><!-- /vfQ -->
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkVF()">Vérifier ✓</button>
+      <button class="btn-reset" onclick="resetVF()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA1"></div>
+  </div>
+</div>
+
+<!-- ═══ PANEL 2 : TEXTE À TROUS ══════════════════════════ -->
+<div id="p2" class="panel">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">🗺️</span>
+      <span class="act-title">Le journal de Léa</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Léa vient de s'installer à Paris ! Complétez son journal avec le bon mot dans chaque liste déroulante.
+      <button class="tts-btn" onclick="speak('Léa vient de s\'installer à Paris. Complétez son journal avec le bon mot.',this)">🔊 Écouter</button>
+    </p>
+
+    <div class="gap-text" id="gapText">
+      Bonjour&nbsp;! Je m'appelle Léa. J'habite
+      <select class="gap-sel" id="g1" data-ans="dans">
+        <option value="">…</option>
+        <option value="chez">chez</option>
+        <option value="dans">dans</option>
+        <option value="sur">sur</option>
+      </select>
+      un appartement à Paris, au deuxième étage.
+      <span class="gap-correct" id="gc1"> → dans</span>
+      <br><br>
+      C'est
+      <select class="gap-sel" id="g2" data-ans="mon">
+        <option value="">…</option>
+        <option value="mon">mon</option>
+        <option value="ma">ma</option>
+        <option value="mes">mes</option>
+      </select>
+      premier logement&nbsp;!
+      <span class="gap-correct" id="gc2"> → mon</span>
+
+      <select class="gap-sel" id="g3" data-ans="Ma">
+        <option value="">…</option>
+        <option value="Mon">Mon</option>
+        <option value="Ma">Ma</option>
+        <option value="Mes">Mes</option>
+      </select>
+      chambre est petite mais très confortable.
+      <span class="gap-correct" id="gc3"> → Ma</span>
+      <br><br>
+      Ce weekend, je
+      <select class="gap-sel" id="g4" data-ans="vais décorer">
+        <option value="">…</option>
+        <option value="vais décorer">vais décorer</option>
+        <option value="vas décorer">vas décorer</option>
+        <option value="va décorer">va décorer</option>
+      </select>
+      le salon.
+      <span class="gap-correct" id="gc4"> → vais décorer</span>
+
+      <select class="gap-sel" id="g5" data-ans="Mes">
+        <option value="">…</option>
+        <option value="Mon">Mon</option>
+        <option value="Ma">Ma</option>
+        <option value="Mes">Mes</option>
+      </select>
+      amis vont aider&nbsp;!
+      <span class="gap-correct" id="gc5"> → Mes</span>
+      <br><br>
+      Nous allons acheter des meubles
+      <select class="gap-sel" id="g6" data-ans="dans">
+        <option value="">…</option>
+        <option value="chez">chez</option>
+        <option value="dans">dans</option>
+        <option value="sur">sur</option>
+      </select>
+      un grand magasin. Après, nous
+      <select class="gap-sel" id="g7" data-ans="allons">
+        <option value="">…</option>
+        <option value="allons">allons</option>
+        <option value="allez">allez</option>
+        <option value="vont">vont</option>
+      </select>
+      dîner ensemble !
+      <span class="gap-correct" id="gc6"> → dans</span>
+      <span class="gap-correct" id="gc7"> → allons</span>
+      <br><br>
+      Mardi, Sophie
+      <select class="gap-sel" id="g8" data-ans="va visiter">
+        <option value="">…</option>
+        <option value="vais visiter">vais visiter</option>
+        <option value="va visiter">va visiter</option>
+        <option value="allons visiter">allons visiter</option>
+      </select>
+      <select class="gap-sel" id="g9" data-ans="mon">
+        <option value="">…</option>
+        <option value="mon">mon</option>
+        <option value="ma">ma</option>
+        <option value="mes">mes</option>
+      </select>
+      appartement. J'adore
+      <select class="gap-sel" id="g10" data-ans="mon">
+        <option value="">…</option>
+        <option value="mon">mon</option>
+        <option value="ma">ma</option>
+        <option value="mes">mes</option>
+      </select>
+      nouveau quartier&nbsp;!
+      <span class="gap-correct" id="gc8"> → va visiter</span>
+      <span class="gap-correct" id="gc9"> → mon</span>
+      <span class="gap-correct" id="gc10"> → mon</span>
+    </div>
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkGap()">Vérifier ✓</button>
+      <button class="btn-reset" onclick="resetGap()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA2"></div>
+  </div>
+</div>
+
+<!-- ═══ PANEL 3 : APPARIEMENT ════════════════════════════ -->
+<div id="p3" class="panel">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">🔀</span>
+      <span class="act-title">Appariement – Immobilier</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Cliquez sur une question dans la colonne de gauche, puis sur la bonne réponse dans la colonne de droite pour les associer.
+      <button class="tts-btn" onclick="speak('Associez chaque question avec la bonne réponse en cliquant sur les deux éléments.',this)">🔊 Écouter</button>
+    </p>
+
+    <div class="match-grid">
+      <div>
+        <div class="match-col-title">Questions 📋</div>
+        <div class="match-item" id="mL0" onclick="matchClick('L',0)"><span class="match-number">1.</span> L'appartement est à louer ?</div>
+        <div class="match-item" id="mL1" onclick="matchClick('L',1)"><span class="match-number">2.</span> Est-ce qu'il est meublé ?</div>
+        <div class="match-item" id="mL2" onclick="matchClick('L',2)"><span class="match-number">3.</span> Le loyer est de combien ?</div>
+        <div class="match-item" id="mL3" onclick="matchClick('L',3)"><span class="match-number">4.</span> Quelle est la superficie ?</div>
+        <div class="match-item" id="mL4" onclick="matchClick('L',4)"><span class="match-number">5.</span> Je peux le visiter ?</div>
+        <div class="match-item" id="mL5" onclick="matchClick('L',5)"><span class="match-number">6.</span> Vous voulez mes coordonnées ?</div>
+      </div>
+      <div>
+        <div class="match-col-title">Réponses 💬</div>
+        <div class="match-item" id="mR0" onclick="matchClick('R',0)"><span class="match-letter">A.</span> Oui, bien sûr ! Quand êtes-vous disponible ?</div>
+        <div class="match-item" id="mR1" onclick="matchClick('R',1)"><span class="match-letter">B.</span> C'est 1 200 € par mois.</div>
+        <div class="match-item" id="mR2" onclick="matchClick('R',2)"><span class="match-letter">C.</span> Oui, c'est une annonce de location.</div>
+        <div class="match-item" id="mR3" onclick="matchClick('R',3)"><span class="match-letter">D.</span> Voici mon numéro : 06 54 21 72 31.</div>
+        <div class="match-item" id="mR4" onclick="matchClick('R',4)"><span class="match-letter">E.</span> Oui, il y a un lit et une cuisine équipée.</div>
+        <div class="match-item" id="mR5" onclick="matchClick('R',5)"><span class="match-letter">F.</span> C'est soixante mètres carrés.</div>
+      </div>
+    </div>
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkMatch()">Vérifier ✓</button>
+      <button class="btn-reset" onclick="resetMatch()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA3"></div>
+  </div>
+</div>
+
+<!-- ═══ PANEL 4 : DÉTECTIVE ══════════════════════════════ -->
+<div id="p4" class="panel">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">🔍</span>
+      <span class="act-title">Détective !</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Chaque phrase contient <strong>une seule erreur</strong> (soulignée). Récrivez la phrase correcte dans le champ de réponse.
+      <button class="tts-btn" onclick="speak('Chaque phrase contient une seule erreur. Récrivez la phrase correcte.',this)">🔊 Écouter</button>
+    </p>
+
+    <div id="detQ">
+      <div class="det-item">
+        <div class="det-num">Phrase 1</div>
+        <div class="det-sentence">
+          Le matin, je <span class="det-error">me lever</span> à sept heures.
+          <button class="tts-btn" onclick="speak('Le matin, je me lever à sept heures.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d0" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df0"></div>
+      </div>
+
+      <div class="det-item">
+        <div class="det-num">Phrase 2</div>
+        <div class="det-sentence">
+          Le weekend, il va <span class="det-error">fait</span> une randonnée en montagne.
+          <button class="tts-btn" onclick="speak('Le weekend, il va fait une randonnée en montagne.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d1" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df1"></div>
+      </div>
+
+      <div class="det-item">
+        <div class="det-num">Phrase 3</div>
+        <div class="det-sentence">
+          C'est <span class="det-error">ma</span> frère. Il s'appelle Lucas.
+          <button class="tts-btn" onclick="speak('C\'est ma frère. Il s\'appelle Lucas.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d2" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df2"></div>
+      </div>
+
+      <div class="det-item">
+        <div class="det-num">Phrase 4</div>
+        <div class="det-sentence">
+          Elle habite <span class="det-error">dans</span> ses parents à Montréal.
+          <button class="tts-btn" onclick="speak('Elle habite dans ses parents à Montréal.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d3" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df3"></div>
+      </div>
+
+      <div class="det-item">
+        <div class="det-num">Phrase 5</div>
+        <div class="det-sentence">
+          Il a les cheveux <span class="det-error">court</span> et blonds.
+          <button class="tts-btn" onclick="speak('Il a les cheveux court et blonds.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d4" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df4"></div>
+      </div>
+
+      <div class="det-item">
+        <div class="det-num">Phrase 6</div>
+        <div class="det-sentence">
+          Nous <span class="det-error">nous lever</span> à six heures tous les jours.
+          <button class="tts-btn" onclick="speak('Nous nous lever à six heures tous les jours.',this)">🔊</button>
+        </div>
+        <input class="det-inp" id="d5" type="text" placeholder="Récrivez la phrase correcte…" autocomplete="off">
+        <div class="det-fb" id="df5"></div>
+      </div>
+    </div>
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkDet()">Vérifier ✓</button>
+      <button class="btn-reset" onclick="resetDet()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA4"></div>
+  </div>
+</div>
+
+<!-- ═══ PANEL 5 : SCÉNARIO ═══════════════════════════════ -->
+<div id="p5" class="panel">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">✈️</span>
+      <span class="act-title">Scénario – À l'agence immobilière</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Vous êtes <strong>Mateo García</strong>. Lisez votre carte d'identité, puis répondez aux questions de l'agent immobilier en choisissant la bonne réplique.
+      <button class="tts-btn" onclick="speak('Vous êtes Mateo García. Lisez votre carte d\'identité, puis répondez aux questions de l\'agent immobilier.',this)">🔊 Écouter</button>
+    </p>
+
+    <div class="id-card">
+      <div class="id-avatar">🇦🇷</div>
+      <div>
+        <div class="id-name">Mateo García</div>
+        <div class="id-info">
+          <strong style="color:var(--gold-l)">Âge :</strong> 27 ans &nbsp;|&nbsp;
+          <strong style="color:var(--gold-l)">Nationalité :</strong> Argentin<br>
+          <strong style="color:var(--gold-l)">Profession :</strong> Informaticien<br>
+          <strong style="color:var(--gold-l)">Recherche :</strong> Appartement meublé, 1–2 pièces, Paris<br>
+          <strong style="color:var(--gold-l)">Budget :</strong> 900–1 100 € / mois<br>
+          <strong style="color:var(--gold-l)">Email :</strong> mateo.garcia@email.com<br>
+          <strong style="color:var(--gold-l)">Téléphone :</strong> 06 78 23 45 12
+        </div>
+      </div>
+    </div>
+
+    <div class="dialogue">
+      <!-- Turn 1 -->
+      <div class="bubble-row">
+        <div class="bubble-ava">🏢</div>
+        <div class="bubble-body">
+          <div class="bubble-who">L'agent</div>
+          <div class="bubble-txt">Bonjour Monsieur ! Vous cherchez quel type de logement ?
+            <button class="tts-btn" onclick="speak('Bonjour Monsieur ! Vous cherchez quel type de logement ?',this)">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row student-row">
+        <div class="bubble-ava">🧑</div>
+        <div class="bubble-body">
+          <div class="bubble-who">Vous (Mateo)</div>
+          <div class="sc-opts" id="sc0">
+            <button class="sc-opt" onclick="scPick(0,0,true)">A) Je cherche un appartement meublé avec 1 ou 2 pièces.</button>
+            <button class="sc-opt" onclick="scPick(0,1,false)">B) Je cherche une grande villa avec piscine.</button>
+            <button class="sc-opt" onclick="scPick(0,2,false)">C) Je voudrais acheter un chalet à la montagne.</button>
+          </div>
+        </div>
+      </div>
+      <!-- Turn 2 -->
+      <div class="bubble-row">
+        <div class="bubble-ava">🏢</div>
+        <div class="bubble-body">
+          <div class="bubble-who">L'agent</div>
+          <div class="bubble-txt">Quel est votre budget mensuel ?
+            <button class="tts-btn" onclick="speak('Quel est votre budget mensuel ?',this)">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row student-row">
+        <div class="bubble-ava">🧑</div>
+        <div class="bubble-body">
+          <div class="bubble-who">Vous (Mateo)</div>
+          <div class="sc-opts" id="sc1">
+            <button class="sc-opt" onclick="scPick(1,0,false)">A) Mon budget est de 2 500 euros par mois.</button>
+            <button class="sc-opt" onclick="scPick(1,1,false)">B) Je préfère ne pas le dire.</button>
+            <button class="sc-opt" onclick="scPick(1,2,true)">C) Mon budget est entre 900 et 1 100 euros.</button>
+          </div>
+        </div>
+      </div>
+      <!-- Turn 3 -->
+      <div class="bubble-row">
+        <div class="bubble-ava">🏢</div>
+        <div class="bubble-body">
+          <div class="bubble-who">L'agent</div>
+          <div class="bubble-txt">J'ai un appartement au troisième étage avec ascenseur. Est-ce que ça vous convient ?
+            <button class="tts-btn" onclick="speak('J\'ai un appartement au troisième étage avec ascenseur. Est-ce que ça vous convient ?',this)">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row student-row">
+        <div class="bubble-ava">🧑</div>
+        <div class="bubble-body">
+          <div class="bubble-who">Vous (Mateo)</div>
+          <div class="sc-opts" id="sc2">
+            <button class="sc-opt" onclick="scPick(2,0,true)">A) Oui, c'est parfait ! Je peux le visiter ?</button>
+            <button class="sc-opt" onclick="scPick(2,1,false)">B) Non, je ne monte jamais les escaliers.</button>
+            <button class="sc-opt" onclick="scPick(2,2,false)">C) Je ne sais pas ce qu'est un ascenseur.</button>
+          </div>
+        </div>
+      </div>
+      <!-- Turn 4 -->
+      <div class="bubble-row">
+        <div class="bubble-ava">🏢</div>
+        <div class="bubble-body">
+          <div class="bubble-who">L'agent</div>
+          <div class="bubble-txt">Bien sûr ! Pouvez-vous me donner vos coordonnées ?
+            <button class="tts-btn" onclick="speak('Bien sûr ! Pouvez-vous me donner vos coordonnées ?',this)">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row student-row">
+        <div class="bubble-ava">🧑</div>
+        <div class="bubble-body">
+          <div class="bubble-who">Vous (Mateo)</div>
+          <div class="sc-opts" id="sc3">
+            <button class="sc-opt" onclick="scPick(3,0,false)">A) Je ne veux pas donner mes coordonnées.</button>
+            <button class="sc-opt" onclick="scPick(3,1,true)">B) Mon adresse mail est mateo.garcia@email.com et mon numéro est le 06 78 23 45 12.</button>
+            <button class="sc-opt" onclick="scPick(3,2,false)">C) Mon chien s'appelle Carlos.</button>
+          </div>
+        </div>
+      </div>
+      <!-- Turn 5 -->
+      <div class="bubble-row">
+        <div class="bubble-ava">🏢</div>
+        <div class="bubble-body">
+          <div class="bubble-who">L'agent</div>
+          <div class="bubble-txt">Quand est-ce que vous allez visiter l'appartement ?
+            <button class="tts-btn" onclick="speak('Quand est-ce que vous allez visiter l\'appartement ?',this)">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="bubble-row student-row">
+        <div class="bubble-ava">🧑</div>
+        <div class="bubble-body">
+          <div class="bubble-who">Vous (Mateo)</div>
+          <div class="sc-opts" id="sc4">
+            <button class="sc-opt" onclick="scPick(4,0,false)">A) Je suis déjà propriétaire, merci.</button>
+            <button class="sc-opt" onclick="scPick(4,1,false)">B) Je ne vais jamais visiter des appartements.</button>
+            <button class="sc-opt" onclick="scPick(4,2,true)">C) Je vais visiter samedi matin, si c'est possible.</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkSc()">Vérifier ✓</button>
+      <button class="btn-reset" onclick="resetSc()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA5"></div>
+  </div>
+</div>
+
+<!-- ═══ PANEL 6 : PRODUCTION LIBRE ══════════════════════ -->
+<div id="p6" class="panel">
+  <div class="card">
+    <div class="act-hdr">
+      <span class="act-icon">✍️</span>
+      <span class="act-title">Production libre</span>
+    </div>
+    <div class="gold-bar"></div>
+    <p class="act-desc">Écrivez en français ! Cochez chaque critère une fois que vous l'avez inclus dans votre texte. Votre score se met à jour automatiquement.
+      <button class="tts-btn" onclick="speak('Écrivez en français ! Cochez chaque critère une fois que vous l\'avez inclus dans votre texte.',this)">🔊 Écouter</button>
+    </p>
+
+    <!-- Part A -->
+    <div class="write-label">Partie A – Parlez de vous 🙋</div>
+    <p style="font-size:14px;color:var(--txt2);margin-bottom:10px;font-family:'Source Serif 4',serif">
+      Décrivez votre routine quotidienne, votre logement et vos projets pour le weekend prochain. (60–80 mots minimum)
+    </p>
+    <textarea class="write-area" id="textA" placeholder="Je me lève à… Mon appartement a… Ce weekend, je vais…"></textarea>
+
+    <div class="rubric-title">Critères – Partie A (5 points)</div>
+    <div class="rubric-grid">
+      <div class="rb-tile" id="rb0" onclick="toggleRubric(0)">
+        <div class="rb-icon">🔄</div>
+        J'utilise un verbe pronominal<br><small>(se lever, se doucher…)</small>
+      </div>
+      <div class="rb-tile" id="rb1" onclick="toggleRubric(1)">
+        <div class="rb-icon">🔮</div>
+        J'utilise le futur proche<br><small>(je vais + infinitif)</small>
+      </div>
+      <div class="rb-tile" id="rb2" onclick="toggleRubric(2)">
+        <div class="rb-icon">🏠</div>
+        Je décris mon logement<br><small>(appartement, pièces…)</small>
+      </div>
+      <div class="rb-tile" id="rb3" onclick="toggleRubric(3)">
+        <div class="rb-icon">📅</div>
+        J'utilise un adverbe de fréquence<br><small>(toujours, souvent…)</small>
+      </div>
+      <div class="rb-tile" id="rb4" onclick="toggleRubric(4)">
+        <div class="rb-icon">📝</div>
+        J'utilise un adjectif possessif<br><small>(mon, ma, mes…)</small>
+      </div>
+    </div>
+
+    <!-- Part B ID card -->
+    <div class="write-label">Partie B – Décrivez Kaito 👤</div>
+    <div class="fw-id">
+      <div class="fw-id-title">🇯🇵 Carte d'identité : Kaito Yamamoto</div>
+      <div class="fw-id-grid">
+        <div class="fw-id-row"><span class="fw-id-label">Âge :</span><span>26 ans</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Nationalité :</span><span>Japonais</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Profession :</span><span>Étudiant en architecture</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Ville :</span><span>Tokyo → Paris (5ᵉ arr.)</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Logement :</span><span>Appartement, 2 pièces</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Routine :</span><span>Se lève à 7 h 30, se douche le matin, se couche à 23 h</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Projets :</span><span>Visiter le Louvre, manger dans un restaurant japonais</span></div>
+        <div class="fw-id-row"><span class="fw-id-label">Description :</span><span>Grand, cheveux noirs et courts, yeux sombres</span></div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:rgba(255,255,255,.0);margin-bottom:10px"></p>
+    <p style="font-size:14px;color:var(--txt2);margin-bottom:10px;font-family:'Source Serif 4',serif">
+      Décrivez Kaito : sa routine, son logement, ses projets et son apparence physique. (60–80 mots minimum)
+    </p>
+    <textarea class="write-area" id="textB" placeholder="Il se lève à… Son appartement… Il va… Il a les cheveux…"></textarea>
+
+    <div class="rubric-title">Critères – Partie B (5 points)</div>
+    <div class="rubric-grid">
+      <div class="rb-tile" id="rb5" onclick="toggleRubric(5)">
+        <div class="rb-icon">🔄</div>
+        J'utilise il + verbe pronominal<br><small>(il se lève, il se douche…)</small>
+      </div>
+      <div class="rb-tile" id="rb6" onclick="toggleRubric(6)">
+        <div class="rb-icon">👀</div>
+        Je décris Kaito physiquement<br><small>(cheveux, yeux, taille…)</small>
+      </div>
+      <div class="rb-tile" id="rb7" onclick="toggleRubric(7)">
+        <div class="rb-icon">🔮</div>
+        Je parle de ses projets (futur proche)<br><small>(il va visiter, il va manger…)</small>
+      </div>
+      <div class="rb-tile" id="rb8" onclick="toggleRubric(8)">
+        <div class="rb-icon">🔑</div>
+        J'utilise ses adjectifs possessifs<br><small>(son, sa, ses…)</small>
+      </div>
+      <div class="rb-tile" id="rb9" onclick="toggleRubric(9)">
+        <div class="rb-icon">✅</div>
+        Mes phrases sont complètes<br><small>(sujet + verbe + complément)</small>
+      </div>
+    </div>
+
+    <div class="fw-score-bar"><div class="fw-score-fill" id="fwFill"></div></div>
+    <div class="fw-score-txt" id="fwTxt">Score : 0 / 10</div>
+
+    <div class="btn-grp">
+      <button class="btn-check" onclick="checkFW()">Enregistrer mon score ✓</button>
+      <button class="btn-reset" onclick="resetFW()">Recommencer 🔄</button>
+    </div>
+    <div class="act-score" id="scA6"></div>
+  </div>
+</div>
+
+<!-- ═══ NAV BUTTONS ══════════════════════════════════════ -->
+<div class="nav-row">
+  <button id="btnPrev" class="btn-nav" onclick="prevTab()" disabled>← Précédent</button>
+  <button id="btnNext" class="btn-nav" onclick="nextTab()">Suivant →</button>
+</div>
+</main>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <strong>ORATAUR</strong> French A1 &nbsp;·&nbsp; Semaines 4 &amp; 5 &nbsp;·&nbsp; Classes 6, 7, 8 &amp; 9<br>
+  Cours matériels © Orataur Language Institute &nbsp;·&nbsp; Tous droits réservés
+</footer>
+
+<!-- ═══════════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+'use strict';
+
+/* ── TTS ─────────────────────────────────────────── */
+const ttsOK = 'speechSynthesis' in window;
+if (!ttsOK) {
+  document.getElementById('ttsNotice').style.display = 'block';
+  document.querySelectorAll('.tts-btn').forEach(b => {
+    b.classList.add('off');
+    b.setAttribute('disabled', 'disabled');
+  });
+}
+
+let voices = [];
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices();
+}
+if (ttsOK) {
+  loadVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+}
+
+function speak(text, btn) {
+  if (!ttsOK) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'fr-FR';
+  u.rate = 0.88;
+  const fr = voices.find(v => v.lang && v.lang.startsWith('fr'));
+  if (fr) u.voice = fr;
+  if (btn) {
+    btn.classList.add('playing');
+    u.onend = () => btn.classList.remove('playing');
+    u.onerror = () => btn.classList.remove('playing');
+  }
+  window.speechSynthesis.speak(u);
+}
+
+/* ── TAB NAVIGATION ─────────────────────────────── */
+let curTab = 1;
+const TOTAL = 6;
+
+function switchTab(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('p' + id).classList.add('active');
+  const btn = el || document.getElementById('tb' + id);
+  if (btn) btn.classList.add('active');
+  curTab = id;
+  document.getElementById('btnPrev').disabled = (id === 1);
+  document.getElementById('btnNext').disabled = (id === TOTAL);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function prevTab() { if (curTab > 1) switchTab(curTab - 1); }
+function nextTab() { if (curTab < TOTAL) switchTab(curTab + 1); }
+
+/* ── GLOBAL SCORE ────────────────────────────────── */
+const sc = { a1: null, a2: null, a3: null, a4: null, a5: null, a6: null };
+const mx = { a1: 8, a2: 10, a3: 6, a4: 6, a5: 5, a6: 10 };
+
+function updateGlobal() {
+  let tot = 0, maxT = 0;
+  for (const k in sc) {
+    if (sc[k] !== null) { tot += sc[k]; maxT += mx[k]; }
+  }
+  document.getElementById('gScore').textContent = maxT ? `${tot} / ${maxT}` : '— / —';
+  const pct = maxT ? (tot / maxT) * 100 : 0;
+  document.getElementById('gBar').style.width = pct + '%';
+}
+
+function markTabDone(n) {
+  const tb = document.getElementById('tb' + n);
+  if (tb) tb.classList.add('done');
+}
+
+function showActScore(elId, got, max, msg) {
+  const el = document.getElementById(elId);
+  el.classList.add('show');
+  el.innerHTML = `Score : <strong>${got} / ${max}</strong><div class="enc">${msg}</div>`;
+}
+
+function encourage(ratio) {
+  if (ratio >= 0.9) return '🌟 Excellent ! Félicitations !';
+  if (ratio >= 0.7) return '👍 Très bien ! Continue comme ça !';
+  if (ratio >= 0.5) return '💪 Bon travail ! Relis tes notes et réessaie.';
+  return '📚 Continue à pratiquer — tu vas y arriver !';
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 1 – VRAI OU FAUX
+══════════════════════════════════════════════════ */
+const vfAnswers = ['faux','vrai','faux','vrai','vrai','faux','vrai','vrai'];
+let vfSel = Array(8).fill(null);
+
+function vfPick(i, val, btn) {
+  // Deselect all buttons for this item
+  const item = document.getElementById('vf' + i);
+  item.querySelectorAll('.vf-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  vfSel[i] = val;
+}
+
+function checkVF() {
+  let got = 0;
+  for (let i = 0; i < 8; i++) {
+    const fb = document.getElementById('vfFb' + i);
+    const item = document.getElementById('vf' + i);
+    if (vfSel[i] === null) {
+      fb.className = 'vf-fb err';
+      fb.textContent = '⚠️ Tu n\'as pas répondu !';
+      continue;
+    }
+    if (vfSel[i] === vfAnswers[i]) {
+      got++;
+      fb.className = 'vf-fb ok';
+      fb.textContent = '✓ Correct !';
+    } else {
+      fb.className = 'vf-fb err';
+      fb.textContent = `✗ La bonne réponse est : ${vfAnswers[i].charAt(0).toUpperCase() + vfAnswers[i].slice(1)}.`;
+    }
+  }
+  sc.a1 = got;
+  updateGlobal();
+  markTabDone(1);
+  showActScore('scA1', got, 8, encourage(got / 8));
+}
+
+function resetVF() {
+  vfSel = Array(8).fill(null);
+  for (let i = 0; i < 8; i++) {
+    document.getElementById('vf' + i).querySelectorAll('.vf-btn').forEach(b => b.classList.remove('sel'));
+    const fb = document.getElementById('vfFb' + i);
+    fb.className = 'vf-fb';
+    fb.textContent = '';
+  }
+  document.getElementById('scA1').classList.remove('show');
+  sc.a1 = null; updateGlobal();
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 2 – TEXTE À TROUS
+══════════════════════════════════════════════════ */
+const gapIds = ['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'];
+const gcIds  = ['gc1','gc2','gc3','gc4','gc5','gc6','gc7','gc8','gc9','gc10'];
+
+function checkGap() {
+  let got = 0;
+  gapIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    const gc = document.getElementById(gcIds[i]);
+    const ans = el.dataset.ans;
+    const val = el.value;
+    if (!val) {
+      el.classList.remove('ok','err');
+      if (gc) { gc.className = 'gap-correct show'; gc.textContent = ' → ' + ans; }
+      return;
+    }
+    if (val === ans) {
+      got++;
+      el.classList.add('ok'); el.classList.remove('err');
+      if (gc) gc.className = 'gap-correct';
+    } else {
+      el.classList.add('err'); el.classList.remove('ok');
+      if (gc) { gc.className = 'gap-correct show'; gc.textContent = ' → ' + ans; }
+    }
+  });
+  sc.a2 = got;
+  updateGlobal();
+  markTabDone(2);
+  showActScore('scA2', got, 10, encourage(got / 10));
+}
+
+function resetGap() {
+  gapIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.value = '';
+    el.classList.remove('ok','err');
+    const gc = document.getElementById(gcIds[i]);
+    if (gc) gc.className = 'gap-correct';
+  });
+  document.getElementById('scA2').classList.remove('show');
+  sc.a2 = null; updateGlobal();
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 3 – APPARIEMENT
+   Correct pairs (L-index → R-index): 0→2, 1→4, 2→1, 3→5, 4→0, 5→3
+══════════════════════════════════════════════════ */
+const matchKey = [2, 4, 1, 5, 0, 3]; // mL[i] pairs with mR[matchKey[i]]
+let matchSelL = null, matchSelR = null;
+let matchedL = new Set(), matchedR = new Set();
+let matchScore = 0;
+
+function matchClick(side, idx) {
+  const elId = 'm' + side + idx;
+  const el = document.getElementById(elId);
+  if (el.classList.contains('matched')) return;
+
+  if (side === 'L') {
+    if (matchedL.has(idx)) return;
+    // Deselect previous L
+    if (matchSelL !== null) document.getElementById('mL' + matchSelL).classList.remove('sel');
+    matchSelL = idx;
+    el.classList.add('sel');
+  } else {
+    if (matchedR.has(idx)) return;
+    if (matchSelR !== null) document.getElementById('mR' + matchSelR).classList.remove('sel');
+    matchSelR = idx;
+    el.classList.add('sel');
+  }
+
+  // Try to match if both sides selected
+  if (matchSelL !== null && matchSelR !== null) {
+    const lEl = document.getElementById('mL' + matchSelL);
+    const rEl = document.getElementById('mR' + matchSelR);
+    if (matchKey[matchSelL] === matchSelR) {
+      // Correct!
+      lEl.classList.remove('sel'); lEl.classList.add('matched');
+      rEl.classList.remove('sel'); rEl.classList.add('matched');
+      matchedL.add(matchSelL); matchedR.add(matchSelR);
+      matchScore++;
+    } else {
+      // Wrong – flash red then reset
+      lEl.classList.add('bad'); rEl.classList.add('bad');
+      setTimeout(() => {
+        lEl.classList.remove('bad','sel');
+        rEl.classList.remove('bad','sel');
+      }, 700);
+    }
+    matchSelL = null; matchSelR = null;
+  }
+}
+
+function checkMatch() {
+  const got = matchScore;
+  sc.a3 = got;
+  updateGlobal();
+  markTabDone(3);
+  showActScore('scA3', got, 6, encourage(got / 6));
+}
+
+function resetMatch() {
+  for (let i = 0; i < 6; i++) {
+    ['mL','mR'].forEach(p => {
+      const el = document.getElementById(p + i);
+      el.classList.remove('matched','sel','bad');
+    });
+  }
+  matchSelL = null; matchSelR = null;
+  matchedL = new Set(); matchedR = new Set();
+  matchScore = 0;
+  document.getElementById('scA3').classList.remove('show');
+  sc.a3 = null; updateGlobal();
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 4 – DÉTECTIVE
+══════════════════════════════════════════════════ */
+// Each entry: [correct phrase (lowercased key word(s)), full correct sentence, feedback hint]
+const detData = [
+  {
+    key: ['me lève'],
+    correct: 'Le matin, je me lève à sept heures.',
+    hint: 'Le verbe pronominal doit être conjugué : je me <strong>lève</strong>.'
+  },
+  {
+    key: ['va faire'],
+    correct: 'Le weekend, il va faire une randonnée en montagne.',
+    hint: 'Après « va », on utilise l\'infinitif : il va <strong>faire</strong>.'
+  },
+  {
+    key: ['mon frère'],
+    correct: 'C\'est mon frère. Il s\'appelle Lucas.',
+    hint: '« Frère » est masculin : <strong>mon</strong> frère.'
+  },
+  {
+    key: ['chez ses parents', 'chez ses'],
+    correct: 'Elle habite chez ses parents à Montréal.',
+    hint: 'On utilise <strong>chez</strong> pour une personne ou une famille.'
+  },
+  {
+    key: ['cheveux courts'],
+    correct: 'Il a les cheveux courts et blonds.',
+    hint: '« Cheveux » est pluriel : <strong>courts</strong> (avec un s).'
+  },
+  {
+    key: ['nous nous levons'],
+    correct: 'Nous nous levons à six heures tous les jours.',
+    hint: 'La conjugaison est : nous nous <strong>levons</strong>.'
+  }
+];
+
+function checkDet() {
+  let got = 0;
+  detData.forEach((d, i) => {
+    const inp = document.getElementById('d' + i);
+    const fb  = document.getElementById('df' + i);
+    const val = inp.value.trim().toLowerCase();
+    if (!val) {
+      inp.classList.remove('ok','err');
+      fb.className = 'det-fb err';
+      fb.innerHTML = '⚠️ Réponse manquante. Correction : <em>' + d.correct + '</em>';
+      return;
+    }
+    const ok = d.key.some(k => val.includes(k));
+    if (ok) {
+      got++;
+      inp.classList.add('ok'); inp.classList.remove('err');
+      fb.className = 'det-fb ok';
+      fb.textContent = '✓ Bravo ! Correction : ' + d.correct;
+    } else {
+      inp.classList.add('err'); inp.classList.remove('ok');
+      fb.className = 'det-fb err';
+      fb.innerHTML = '✗ ' + d.hint + '<br><em>Correction : ' + d.correct + '</em>';
+    }
+  });
+  sc.a4 = got;
+  updateGlobal();
+  markTabDone(4);
+  showActScore('scA4', got, 6, encourage(got / 6));
+}
+
+function resetDet() {
+  for (let i = 0; i < 6; i++) {
+    document.getElementById('d' + i).value = '';
+    document.getElementById('d' + i).classList.remove('ok','err');
+    const fb = document.getElementById('df' + i);
+    fb.className = 'det-fb'; fb.textContent = '';
+  }
+  document.getElementById('scA4').classList.remove('show');
+  sc.a4 = null; updateGlobal();
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 5 – SCÉNARIO
+══════════════════════════════════════════════════ */
+let scSel = Array(5).fill(null); // selected option index per turn
+// correct option indices: [0, 2, 0, 1, 2]
+const scCorrect = [0, 2, 0, 1, 2];
+
+function scPick(turn, optIdx, isCorrect) {
+  const container = document.getElementById('sc' + turn);
+  const btns = container.querySelectorAll('.sc-opt');
+  btns.forEach(b => b.classList.remove('sel','ok','wrong'));
+  btns[optIdx].classList.add('sel');
+  scSel[turn] = optIdx;
+}
+
+function checkSc() {
+  let got = 0;
+  for (let t = 0; t < 5; t++) {
+    const container = document.getElementById('sc' + t);
+    const btns = container.querySelectorAll('.sc-opt');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      b.classList.remove('sel','ok','wrong');
+    });
+    if (scSel[t] === null) {
+      // no answer
+    } else {
+      btns[scCorrect[t]].classList.add('ok');
+      if (scSel[t] === scCorrect[t]) {
+        got++;
+      } else {
+        btns[scSel[t]].classList.add('wrong');
+      }
+    }
+    if (scSel[t] === null) {
+      btns[scCorrect[t]].classList.add('ok');
+    }
+  }
+  sc.a5 = got;
+  updateGlobal();
+  markTabDone(5);
+  showActScore('scA5', got, 5, encourage(got / 5));
+}
+
+function resetSc() {
+  scSel = Array(5).fill(null);
+  for (let t = 0; t < 5; t++) {
+    const container = document.getElementById('sc' + t);
+    container.querySelectorAll('.sc-opt').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('sel','ok','wrong');
+    });
+  }
+  document.getElementById('scA5').classList.remove('show');
+  sc.a5 = null; updateGlobal();
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITÉ 6 – PRODUCTION LIBRE
+══════════════════════════════════════════════════ */
+let rbState = Array(10).fill(false);
+
+function toggleRubric(i) {
+  rbState[i] = !rbState[i];
+  const tile = document.getElementById('rb' + i);
+  tile.classList.toggle('checked', rbState[i]);
+  updateFWScore();
+}
+
+function updateFWScore() {
+  const got = rbState.filter(Boolean).length;
+  const pct = (got / 10) * 100;
+  document.getElementById('fwFill').style.width = pct + '%';
+  document.getElementById('fwTxt').textContent = `Score : ${got} / 10`;
+}
+
+function checkFW() {
+  const got = rbState.filter(Boolean).length;
+  sc.a6 = got;
+  updateGlobal();
+  markTabDone(6);
+  showActScore('scA6', got, 10, encourage(got / 10));
+}
+
+function resetFW() {
+  rbState = Array(10).fill(false);
+  for (let i = 0; i < 10; i++) {
+    document.getElementById('rb' + i).classList.remove('checked');
+  }
+  document.getElementById('textA').value = '';
+  document.getElementById('textB').value = '';
+  document.getElementById('fwFill').style.width = '0';
+  document.getElementById('fwTxt').textContent = 'Score : 0 / 10';
+  document.getElementById('scA6').classList.remove('show');
+  sc.a6 = null; updateGlobal();
+}
+
+/* ── INIT ────────────────────────────────────────── */
+switchTab(1);
+</script>
+</body>
+</html>
